@@ -1,0 +1,2 @@
+-r requirements.txt
+DECIMER==2.8.0

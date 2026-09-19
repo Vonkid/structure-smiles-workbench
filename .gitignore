@@ -1,0 +1,13 @@
+node_modules/
+dist/
+public/
+.venv/
+.cache/
+.npm-cache/
+__pycache__/
+*.pyc
+.env
+.DS_Store
+test-results/
+*.log
+*.zip
