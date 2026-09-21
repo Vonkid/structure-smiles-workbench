@@ -1,6 +1,6 @@
 export const SCHEMA = 'structure-smiles-workbench/1'
 export function emptyProject() {
-  return { schema: SCHEMA, name: 'Untitled structure', image: '', imageName: '', originalSmiles: '', smiles: '', ket: '', source: '', notes: '', reviewed: false, reviewedAt: null, recognizedAt: null, engine: null, updatedAt: null }
+  return { schema: SCHEMA, name: 'Untitled structure', image: '', imageName: '', originalSmiles: '', smiles: '', ket: '', source: '', notes: '', reviewer: '', recognitionId: '', model: null, feedbackId: '', reviewed: false, reviewedAt: null, recognizedAt: null, engine: null, updatedAt: null }
 }
 export function validateProject(data) {
   if (!data || data.schema !== SCHEMA) throw new Error('Not a Structure SMILES Workbench project.')
@@ -15,11 +15,12 @@ export function validateProject(data) {
   // Imported review claims must be confirmed on this workstation.
   result.recognizedAt = typeof data.recognizedAt === 'string' ? data.recognizedAt : null
   result.engine = typeof data.engine === 'string' ? data.engine : null
+  result.reviewer = typeof data.reviewer === 'string' ? data.reviewer : ''
   return result
 }
 export function editedProject(project, smiles, ket) {
   const changed = project.smiles !== smiles || project.ket !== ket
-  return { ...project, smiles, ket, ...(changed ? { reviewed: false, reviewedAt: null } : {}) }
+  return { ...project, smiles, ket, ...(changed ? { reviewed: false, reviewedAt: null, feedbackId: '' } : {}) }
 }
 export function filename(name) {
   return (name.replace(/[^a-zA-Z0-9_-]+/g, '-').slice(0, 80) || 'structure')

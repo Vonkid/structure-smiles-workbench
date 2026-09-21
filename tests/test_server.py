@@ -1,5 +1,7 @@
 import io
 import unittest
+import tempfile
+import os
 from unittest.mock import patch
 
 from fastapi.testclient import TestClient
@@ -9,6 +11,11 @@ from server import app as service
 
 class RecognitionTests(unittest.TestCase):
     def setUp(self):
+        self.directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+        patcher = patch.dict(os.environ, {"SMILES_DATA_DIR": self.directory.name})
+        patcher.start()
+        self.addCleanup(patcher.stop)
         self.client = TestClient(service.app)
         buffer = io.BytesIO()
         Image.new("RGB", (50, 50), "white").save(buffer, "PNG")
@@ -28,7 +35,7 @@ class RecognitionTests(unittest.TestCase):
             paths.append(path)
             return "CCO"
 
-        with patch.object(service, "_predict", predict), patch("importlib.metadata.version", return_value="test"):
+        with patch.object(service, "_predict", predict), patch.object(service, "_model_info", {"package_version": "test"}):
             response = self.client.post("/api/recognize", files={"file": ("a.png", self.image, "image/png")})
         self.assertEqual(response.status_code, 200)
         self.assertTrue(response.json()["review_required"])

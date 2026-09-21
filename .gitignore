@@ -2,7 +2,10 @@ node_modules/
 dist/
 public/
 .venv/
+.venv-decimer/
 .cache/
+.local-data/
+offline-archive/
 .npm-cache/
 __pycache__/
 *.pyc

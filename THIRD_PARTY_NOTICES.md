@@ -15,3 +15,5 @@ This source release does not vendor model weights, installed packages or compile
 | TensorFlow (DECIMER dependency) | Inference runtime | Apache-2.0 |
 
 If redistributing built artifacts, include the applicable dependency licenses and notices with those artifacts. Refer to the upstream distribution terms for separately downloaded model weights. No affiliation or endorsement by these projects is implied.
+
+Model license clarification: Zenodo records 8300489 (standard) and 10781330 (hand-drawn) declare CC BY 4.0 in their official metadata. Creators: Kohulan Rajan, Henning Otto Brinkhaus, Achim Zielesny and Christoph Steinbeck. The offline archive retains metadata and license text. The public repository does not bundle weights. RDKit (BSD-3-Clause) is an optional dependency for correction-data auditing.
