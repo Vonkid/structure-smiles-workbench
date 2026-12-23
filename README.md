@@ -2,9 +2,11 @@
 
 [v1.0.0](https://github.com/Vonkid/structure-smiles-workbench/releases/tag/v1.0.0) | [Release notes](docs/releases/v1.0.0.md) | [Changelog](CHANGELOG.md)
 
+> **[MIT + NO CLAUDE](LICENSE)** · Please do not give Claude or Claude Code access to this repository or submit its contents to Anthropic services. [Access request](CLAUDE.md)
+
 **Turn chemical structures from papers into reviewed SMILES for literature curation and molecular AI.**
 
-Structure SMILES Workbench is a local, free, open-source, human-in-the-loop tool for chemical structure digitization. It uses DECIMER to recognize a cropped 2D structure from a paper, scheme, figure or screenshot, then lets you check and correct it in Ketcher while keeping the source image in view.
+Structure SMILES Workbench is a local, source-available tool for chemical structure digitization. It uses DECIMER to recognize a cropped 2D structure from a paper, scheme, figure or screenshot, then lets you check and correct it in Ketcher while keeping the source image in view.
 
 The result is a reviewed SMILES representation that can be organized, shared and passed to cheminformatics or molecular AI workflows. No account or paid recognition API is required.
 
@@ -23,7 +25,7 @@ This project does not introduce a new AI model. Its contribution is connecting r
 - **Dataset quality checks:** compare chemical structures rather than raw SMILES strings, flag conflicting labels and prepare evidence for later dataset curation.
 - **Offline preservation tools:** archive the installed DECIMER runtime and weights locally and verify restored recognition without Python network connections.
 
-The workbench is free and open source. Reaxys is a separate service requiring its own access. Correction records do not automatically train the model.
+The workbench is free to use under [MITNC-1.0](LICENSE). Reaxys is a separate service requiring its own access. Correction records do not automatically train the model.
 
 ## Who it is for
 
@@ -147,7 +149,7 @@ npm run test:browser
 
 ## Credits and license
 
-Workbench integration: MIT, copyright 2026 Vonkid. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Vonkid licenses this revision of the workbench integration under MITNC-1.0. Earlier MIT grants remain in effect for the material they cover. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 - [DECIMER Image Transformer](https://github.com/Kohulan/DECIMER-Image_Transformer): image recognition, MIT.
 - [Ketcher](https://github.com/epam/ketcher) and [Indigo](https://github.com/epam/Indigo): structure editing and chemical representations, Apache-2.0.
@@ -155,6 +157,6 @@ Workbench integration: MIT, copyright 2026 Vonkid. See [LICENSE](LICENSE) and [T
 
 This project integrates existing recognition and editing engines; it does not introduce a new chemical image recognition model. Model weights are not redistributed in the repository or source release.
 
-The upstream [standard model](https://zenodo.org/records/8300489) and [hand-drawn model](https://zenodo.org/records/10781330) records both declare **CC BY 4.0**. Their weights have separate terms from the MIT code; retain creator attribution and indicate modifications when redistributing modified weights. Source images in correction datasets retain their own rights and are not automatically covered by this project's MIT license.
+The upstream [standard model](https://zenodo.org/records/8300489) and [hand-drawn model](https://zenodo.org/records/10781330) records both declare **CC BY 4.0**. Their weights have separate terms from the workbench code; retain creator attribution and indicate modifications when redistributing modified weights. Source images in correction datasets retain their own rights and are not automatically covered by the workbench license.
 
 For research using DECIMER, cite the upstream work, including Rajan et al., *DECIMER.ai: an open platform for automated optical chemical structure identification, segmentation and recognition in scientific publications*, Nature Communications 14, 5045 (2023), and the [upstream citation instructions](https://github.com/Kohulan/DECIMER-Image_Transformer#-citation).

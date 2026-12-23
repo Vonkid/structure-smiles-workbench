@@ -1,6 +1,6 @@
 # Third-party components
 
-This source release does not vendor model weights, installed packages or compiled third-party runtime binaries. `npm ci`, the runtime copy script and Python installation obtain dependencies separately. Those components retain their upstream copyrights and licenses; the workbench MIT license does not replace them.
+This source release does not vendor model weights, installed packages or compiled third-party runtime binaries. `npm ci`, the runtime copy script and Python installation obtain dependencies separately. Those components retain their upstream copyrights and licenses; the [workbench license](LICENSE) does not replace them.
 
 | Component | Role | License / upstream |
 | --- | --- | --- |

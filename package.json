@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "description": "Local chemical image recognition, visual correction and reviewed SMILES export.",
   "scripts": {
     "predev": "node scripts/copy-wasm.mjs",
